@@ -20,6 +20,7 @@ h2{font-size:1rem;margin:0 0 8px;color:var(--g)}button{font:inherit;font-weight:
 </style></head><body>
 <header><img src="icon.png" alt=""><h1>طلاب مدرسة القرآن الكريم</h1><p>«خيركم من تعلم القرآن وعلمه»</p></header>
 <div id="app"><div class="card">جارٍ التحميل…</div></div>
+<p id="dbg" class="mut" dir="ltr" style="text-align:center">...</p>
 <script>
 // ===== ضع قيمك هنا =====
 var P='quran-students-b9367',K='AIzaSyDRUMTfPO8o5TJ1KCejJlzz339azZi8jOw',OS_APP='e65a7f39-e864-40dc-be76-8463c3fd13be';
@@ -37,7 +38,8 @@ function avg(a){a=a.filter(function(x){return !isNaN(x)});return a.length?Math.r
 function load(){return fetch('https://firestore.googleapis.com/v1/projects/'+P+'/databases/(default)/documents/branches?key='+K).then(function(r){return r.json()}).then(function(j){D={};(j.documents||[]).forEach(function(d){var id=d.name.split('/').pop();try{D[id]={name:d.fields.name.stringValue,students:JSON.parse(d.fields.json.stringValue).students||{}}}catch(e){}})})}
 function tag(){try{window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(function(O){mine.forEach(function(m){O.User.addTag('branch_'+m.b,'1')})})}catch(e){}}
 function perm(){OneSignalDeferred.push(function(O){O.Notifications.requestPermission().then(tag)})}
-window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(function(O){return O.init({appId:OS_APP,serviceWorkerPath:'OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/'}}).then(function(){tag();if(window.Notification&&Notification.permission==='default')return O.Notifications.requestPermission().then(tag)})});
+function dbg(m){var d=$('dbg');if(d)d.textContent='['+(window.Notification?Notification.permission:'no-Notification')+'] '+m}
+window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(function(O){return O.init({appId:OS_APP,serviceWorkerPath:'OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/'}}).then(function(){tag();if(window.Notification&&Notification.permission==='default')return O.Notifications.requestPermission().then(tag)}).then(function(){dbg('init ok')},function(e){dbg('init error: '+(e&&e.message||e))})});
 function save(b,k){if(!mine.some(function(m){return m.b===b&&m.k===k}))mine.push({b:b,k:k});localStorage.setItem('mine',JSON.stringify(mine));tag()}
 function home(hb){
  var h='';
