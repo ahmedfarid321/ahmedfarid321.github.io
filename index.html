@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1f5c46">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<title>طلاب مدرسة القرآن</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<style>
+:root{--bg:#eaf7ef;--card:#fff;--ink:#1d2b24;--mut:#5d6f65;--line:#d5ddd6;--g:#1f5c46;--gold:#b8872b;--danger:#b3402f;--hg:linear-gradient(135deg,#d9f3e3,#fff4d6)}
+@media(prefers-color-scheme:dark){:root{--bg:#121a16;--card:#1b2620;--ink:#e8efe9;--mut:#9fb2a7;--line:#2e3d35;--g:#5fb88f;--gold:#e0b158;--danger:#e57a68;--hg:linear-gradient(135deg,#1f3a2e,#3a3220)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.6;max-width:680px;margin:auto;padding:16px}
+header{text-align:center;padding:12px;border-radius:16px;background:var(--hg);border:1px solid var(--line);margin-bottom:12px}
+header img{width:100px;height:100px;border-radius:50%;background:#fff}h1{font-size:1.2rem;margin:4px 0}header p{margin:0;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:1rem;margin:0 0 8px;color:var(--g)}button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 16px;min-height:44px}
+.b{width:100%;text-align:right;margin-bottom:8px;border-right:5px solid var(--g);border-radius:12px;display:flex;justify-content:space-between}
+.pri{background:var(--g);color:#fff;border-color:var(--g)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{background:var(--bg);border-radius:10px;padding:10px;text-align:center}.st b{display:block;font-size:1.5rem;color:var(--g)}.st.bad b{color:var(--danger)}.st span{font-size:.8rem;color:var(--mut)}
+.gold{color:var(--gold);font-weight:700}.mut{color:var(--mut);font-size:.85rem}.cal{display:flex;gap:4px;flex-wrap:wrap}.cal i{width:20px;height:20px;border-radius:5px;background:var(--g)}.cal i.a{background:var(--danger)}
+</style></head><body>
+<header><img src="icon.png" alt=""><h1>طلاب مدرسة القرآن الكريم</h1><p>«خيركم من تعلم القرآن وعلمه»</p></header>
+<div id="app"><div class="card">جارٍ التحميل…</div></div>
+<script>
+// ===== ضع قيمك هنا =====
+var P='quran-students-b9367',K='AIzaSyDRUMTfPO8o5TJ1KCejJlzz339azZi8jOw',OS_APP='__ONESIGNAL_APP_ID__';
+// ======================
+var SN='الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس'.split(',');
+var SC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+var $=function(i){return document.getElementById(i)},D=null,mine=[];
+try{mine=JSON.parse(localStorage.getItem('mine')||'[]')}catch(e){}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ad(s){return String(s==null?'':s).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632})}
+function nm(s){return ad(s).replace(/[\u064B-\u0652]/g,'').replace(/سورة/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,'').replace(/^ال/,'')}
+function sIdx(n){var x=nm(n);if(!x)return -1;for(var i=0;i<114;i++){var y=nm(SN[i]);if(x===y)return i}for(i=0;i<114;i++){y=nm(SN[i]);if(x.length>2&&(y.indexOf(x)>-1||x.indexOf(y)>-1))return i}return -1}
+function num(v){var m=ad(v).match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN}
+function avg(a){a=a.filter(function(x){return !isNaN(x)});return a.length?Math.round(a.reduce(function(s,x){return s+x},0)/a.length*10)/10:'—'}
+function load(){return fetch('https://firestore.googleapis.com/v1/projects/'+P+'/databases/(default)/documents/branches?key='+K).then(function(r){return r.json()}).then(function(j){D={};(j.documents||[]).forEach(function(d){var id=d.name.split('/').pop();try{D[id]={name:d.fields.name.stringValue,students:JSON.parse(d.fields.json.stringValue).students||{}}}catch(e){}})})}
+function tag(){try{window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(function(O){mine.forEach(function(m){O.User.addTag('branch_'+m.b,'1')})})}catch(e){}}
+function perm(){OneSignalDeferred.push(function(O){O.Notifications.requestPermission().then(tag)})}
+window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(function(O){return O.init({appId:OS_APP,serviceWorkerPath:'OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/'}}).then(tag)});
+function save(b,k){if(!mine.some(function(m){return m.b===b&&m.k===k}))mine.push({b:b,k:k});localStorage.setItem('mine',JSON.stringify(mine));tag()}
+function home(hb){
+ var h='';
+ if(window.Notification&&Notification.permission!=='granted')h+='<div class="card"><h2>الإشعارات</h2><button class="pri" onclick="perm()">🔔 تفعيل إشعارات الرسائل</button></div>';
+ var my=mine.filter(function(m){return D[m.b]&&D[m.b].students[m.k]});
+ if(my.length)h+='<div class="card"><h2>أبنائي</h2>'+my.map(function(m){return '<button class="b" onclick="show(\''+esc(m.b)+'\',decodeURIComponent(\''+encodeURIComponent(m.k)+'\'))"><span>'+esc(m.k)+'</span><span class="gold">‹</span></button>'}).join('')+'</div>';
+ h+='<div class="card"><h2>'+(my.length?'إضافة ابن آخر':'اختر الفرع')+'</h2>'+Object.keys(D).map(function(b){return '<button class="b" onclick="kids(\''+esc(b)+'\')"><span>'+esc(D[b].name)+'</span><span class="gold">‹</span></button>'}).join('')+'</div>';
+ $('app').innerHTML=h;
+}
+function kids(b){var s=D[b].students;$('app').innerHTML='<div class="card"><h2>'+esc(D[b].name)+' — اختر ابنك</h2>'+Object.keys(s).map(function(k){return '<button class="b" onclick="save(\''+esc(b)+'\',decodeURIComponent(\''+encodeURIComponent(k)+'\'));show(\''+esc(b)+'\',decodeURIComponent(\''+encodeURIComponent(k)+'\'))"><span>'+esc(k)+'</span><span class="gold">‹</span></button>'}).join('')+'</div><button onclick="home()">رجوع</button>'}
+function show(b,k){
+ var o=D[b].students[k],cut=Date.now()-30*864e5,ks=Object.keys(o.days).sort();
+ var r=ks.filter(function(x){var t=Date.parse(x);return isNaN(t)||t>=cut}).map(function(x){var z=o.days[x];z.k=x;return z});
+ var p=r.filter(function(x){return x.a==='p'}).length,a=r.filter(function(x){return x.a==='a'}).length,at=p+a?Math.round(p/(p+a)*100):0;
+ var last=null;ks.slice().reverse().some(function(x){if(o.days[x].su){last=o.days[x];last.k=x;return true}});
+ var h='<div class="card"><h2>'+esc(k)+' — '+esc(D[b].name)+'</h2><div class="grid">'+
+ '<div class="st"><b>'+avg(r.map(function(x){return num(x.hs)}))+'</b><span>متوسط درجة الحفظ</span></div>'+
+ '<div class="st"><b>'+avg(r.map(function(x){return num(x.rs)}))+'</b><span>متوسط درجة المراجعة</span></div>'+
+ '<div class="st '+(a>3?'bad':'')+'"><b>'+a+'</b><span>أيام الغياب (آخر شهر)</span></div>'+
+ '<div class="st"><b>'+at+'٪</b><span>نسبة الحضور ('+p+' يوم)</span></div></div></div>';
+ if(last){var i=sIdx(last.su),t=parseInt(ad(last.t)),est='';
+  var ps=r.map(function(x){return parseInt(ad(x.t))-parseInt(ad(x.f))+1}).filter(function(x){return x>0});
+  if(i>-1&&t>0&&ps.length){var rem=SC[i]-t,pace=ps.reduce(function(s,x){return s+x},0)/ps.length;
+   if(rem<=0)est='أنهى السورة 🎉';else{var n=Math.ceil(rem/pace),w=Math.max(1,Math.ceil(n/Math.max(.5,p/(30/7))));est='المتوقع إنهاء '+esc(last.su)+' خلال نحو '+n+' حصة (≈ '+w+' أسبوع) — تقديري'}}
+  var dn=isNaN(Date.parse(last.k))?'':new Date(last.k).toLocaleDateString('ar-EG',{weekday:'long'});
+  h+='<div class="card"><h2>آخر حفظ</h2><div>اليوم: <b>'+esc(dn||last.k)+'</b></div><div>السورة: <b class="gold">'+esc(last.su)+'</b> — من '+esc(last.f)+' إلى '+esc(last.t)+'</div>'+(est?'<div class="mut">'+est+'</div>':'')+'</div>'}
+ h+='<div class="card"><h2>حضور آخر ٣٠ يوماً</h2><div class="cal">'+r.map(function(x){return '<i class="'+(x.a==='a'?'a':'')+'"></i>'}).join('')+'</div><p class="mut">أخضر: حضور · أحمر: غياب</p></div><button onclick="home()">رجوع</button>';
+ $('app').innerHTML=h;
+}
+load().then(function(){var hb=(location.hash||'').slice(1),my=mine.filter(function(m){return m.b===hb&&D[hb]&&D[hb].students[m.k]});
+ if(my.length===1)show(hb,my[0].k);else home(hb)}).catch(function(){$('app').innerHTML='<div class="card">تعذر تحميل البيانات، تأكد من الإنترنت.</div>'});
+</script></body></html>
